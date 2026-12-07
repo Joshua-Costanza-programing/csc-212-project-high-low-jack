@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
 #include <string>
-#include <stdint.h>
+#include <cstdint>
 enum Class Suite: uint8_t {
     club = 0;
     spades = 1;
