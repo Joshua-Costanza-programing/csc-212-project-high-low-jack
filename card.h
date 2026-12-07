@@ -34,7 +34,7 @@ struct Card {
     bool operator==(const Card& other) const {
         return suit == other.suit && rank == other.rank;
     }
-};
+
 
 std::string to_string() const {
         std::string r;
@@ -53,4 +53,20 @@ std::string to_string() const {
             default: r = std::to_string(static_cast<int>(rank)); break;
         }
         return r;
+    
+    switch (suit) {
+            case Suit::Clubs: s = "C"; 
+            break;
+
+            case Suit::Diamonds: s = "D"; 
+            break;
+
+            case Suit::Hearts: s = "H"; 
+            break;
+
+            case Suit::Spades: s = "S";
+             break;
+        }
+        return r + s;
     }
+};
