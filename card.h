@@ -26,6 +26,9 @@ enum class CardRank : uint8_t {
     Ace = 14
 };
 
+using Suit = CardSuit;
+using Rank = CardRank;
+
 struct Card {
     CardSuit suit;
     CardRank rank;

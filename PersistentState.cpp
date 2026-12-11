@@ -106,7 +106,9 @@ GameStatePtr PersistentStateEngine::place_bid(const GameStatePtr& prev, int play
     next->version_id = prev->version_id + 1;
     next->parent = prev;
     next->bids[player] = bid_amount;
-    next->current_turn = other_player(player);
+    //next->current_turn = other_player(player);
+    next->current_turn = player;
+    next->trick_leader = player;
 
     return next;
 }
