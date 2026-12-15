@@ -28,16 +28,16 @@ std::string suit_name(CardSuit s) {
 }
 
 // Prints a labeled list of cards with [index] tags so players can pick by number
+// Prints each card on its own line with a clear index -> card mapping
 void print_cards(const std::string& label, const std::vector<Card>& cards) {
-    std::cout << label;
+    std::cout << label << "\n";
     if (cards.empty()) {
-        std::cout << " (none)\n";
+        std::cout << "  (none)\n";
         return;
     }
     for (size_t i = 0; i < cards.size(); ++i) {
-        std::cout << " [" << i << "] " << cards[i].to_string();
+        std::cout << "  " << i << " -> " << cards[i].to_string() << "\n";
     }
-    std::cout << "\n";
 }
 
 // Builds and shuffles a standard 52-card deck
@@ -299,7 +299,7 @@ int run_match() {
         int bid_amount = (bid_dealer > bid_first) ? bid_dealer : bid_first;
 
         state = PersistentStateEngine::place_bid(state, bidder, bid_amount);
-        std::cout << "Contract: " << (bidder == 0 ? "You (P0)" : "CPU (P1)")
+        std::cout << "Contract: " << (bidder == 0 ? "You (Player)" : "CPU (computer)")
                   << " take the bid for " << bid_amount
                   << " (leads Trick 1, first card sets trump).\n";
 
